@@ -30,7 +30,8 @@ body {
 
 .tech-img{
     width:2rem;
-    height:auto;
+    height:2rem;
+    object-fit:contain;
 }
 
 /* Keep About shorter so the next section is visible on load */
@@ -39,4 +40,18 @@ body {
     min-height: auto;
     padding-bottom: 4rem !important;
   }
+}
+
+/* Bootstrap 4 + 5 are both loaded; v4's .carousel-item-next/-prev transforms
+   keep the incoming slide off-screen during v5's animation. Restore v5 behaviour. */
+#carouselExample .carousel-item-next.carousel-item-start,
+#carouselExample .carousel-item-prev.carousel-item-end {
+  transform: translateX(0);
+}
+#carouselExample .active.carousel-item-start { transform: translateX(-100%); }
+#carouselExample .active.carousel-item-end   { transform: translateX(100%); }
+
+/* Darker, more readable project description in the modal */
+.portfolio-paragraph {
+  color: #343a40;
 }
