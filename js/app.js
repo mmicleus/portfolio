@@ -197,7 +197,61 @@ let frontendProjects = [
 ]
 
 
-let dotnetProjects = [
+let fullstackProjects = [
+    {
+        src:"https://github.com/mmicleus/portfolio/blob/main/img/airport/airport1.png?raw=true",
+        desc:"Flight Tracking App",
+        modal:{
+            title:"Flight Tracking App",
+            desc: `
+<div align="left">
+
+    <p>
+        A full-stack web app for looking up any airport's arrivals and departures and tracking flights on a live map.
+        Search for any airport in the world to see its arrivals and departures board: times, status, gates, terminals and airline logos, refreshed automatically every few minutes. Click a flight for its full details. Press a flight's bell button to receive on-screen alerts when a flight's status changes (e.g. delayed, cancelled, diverted, departs, is approaching or lands). Add flights to the map for live tracking of their geolocation; if a plane has no live geolocation, the app estimates one along its route
+    </p>
+
+    <p>How it's built</p>
+
+    <p>- Frontend: Angular 16 with TypeScript, RxJS, and the Google Maps JavaScript API.</p>
+
+    <p>- Backend: Python with FastAPI, httpx and Pydantic. It sits between the browser and three flight data providers (AeroDataBox, API Ninjas and AirLabs)</p>
+
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;- REST API (/api) for airport search, airport details, schedules, airline logos and live flight positions.</p>
+
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;- API keys are kept on the server. The browser never talks to the providers directly</p>
+
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;- Input is validated before any provider call: ICAO code format, date and time format, and time ranges of at most 12 hours.</p>
+
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;- Provider responses are validated and trimmed with Pydantic models</p>
+
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;- caches airline logos to save repeat API calls</p>
+
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;- One shared HTTP client with timeouts and connection reuse.</p>
+
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;- Hosting: the backend also serves the built frontend, so the whole app is deployed as one service on FastAPI Cloud.</p>
+
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;- Demo mode with recorded data from four airports, so anyone can try it if flight data providers are not available</p>
+
+</div>
+
+            `,
+            src:[
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport1.png?raw=true",
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport2.png?raw=true",
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport2%20(2).png?raw=true",
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport3.png?raw=true",
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport3%20(2).png?raw=true",
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport4.png?raw=true",
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport5.png?raw=true",
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport6.png?raw=true",
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport7.png?raw=true",
+            "https://github.com/mmicleus/portfolio/blob/main/img/airport/airport8.png?raw=true"],
+            github:"https://github.com/mmicleus/airport-app",
+            demo:"https://flight-tracking.fastapicloud.dev",
+            technologies:["devicons devicons-html5","devicons devicons-css3","devicons devicons-sass","devicons devicons-bootstrap","devicons devicons-javascript","devicons devicons-angular","devicons devicons-responsive"]
+        }
+    },
     {
         src:"https://github.com/mmicleus/portfolio/blob/main/img/cinema2/cinema1.png?raw=true",
         desc:"Cinema Website / Management System",
@@ -225,6 +279,7 @@ let dotnetProjects = [
             "devicons devicons-responsive"]
         }
     },
+    
 ]
 
 
@@ -312,7 +367,7 @@ function onDotNetProjectClicked(elem){
     // console.log(id)
     // console.log(projects[id])
 
-    let modalData = dotnetProjects[id].modal;
+    let modalData = fullstackProjects[id].modal;
 
     populateModal(modalData);
 
@@ -383,7 +438,7 @@ function GetTextByType(data){
 
 
 
-dotnetContainer.innerHTML = dotnetProjects.map((elem,index) => {
+dotnetContainer.innerHTML = fullstackProjects.map((elem,index) => {
     
     let content = elem.modal.technologies.map((item) => GetTextByType(item)).join('');
 
